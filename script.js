@@ -171,3 +171,18 @@ tapElements.forEach(element => {
     }, 1200);
   });
 });
+// GALLERY AUTO SLIDESHOW
+document.querySelectorAll('.gallery-item').forEach((box, index) => {
+  const photos = box.querySelectorAll('.gallery-photo');
+  let current = 0;
+
+  if (photos.length > 1) {
+    setInterval(() => {
+      photos[current].classList.remove('active');
+
+      current = (current + 1) % photos.length;
+
+      photos[current].classList.add('active');
+    }, 3500 + (index * 500));
+  }
+});
