@@ -134,3 +134,9 @@ a{color:inherit;text-decoration:none}
 }
 @media(min-width:761px) and (max-width:1050px){.gallery-slideshow-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:330px}.gallery-card{height:330px}}
 @media(prefers-reduced-motion:reduce){.gallery-slide{transition:none}}
+/* Move haircut gallery box slightly down */
+@media (min-width: 761px) {
+  .gallery-item:nth-child(3) {
+    transform: translateY(18px);
+  }
+}
