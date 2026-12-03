@@ -1219,3 +1219,98 @@ a{color:inherit;text-decoration:none}
     box-shadow: 0 0 18px rgba(201, 164, 92, 0.35);
   }
 }
+/* FINAL MOBILE RESPONSIVE FIX */
+@media (max-width: 760px) {
+
+  /* Clearer hero photography */
+  .hero-slide {
+    filter: brightness(0.9);
+    object-position: 62% center;
+  }
+
+  .hero-slideshow::after {
+    background: linear-gradient(
+      90deg,
+      rgba(0,0,0,0.55),
+      rgba(0,0,0,0.12)
+    );
+  }
+
+  .hero-shade {
+    background: linear-gradient(
+      0deg,
+      rgba(16,16,15,0.35),
+      transparent 65%
+    );
+  }
+
+  /* Better mobile hero spacing */
+  .hero {
+    min-height: 680px;
+    height: auto;
+    padding: 90px 7% 100px;
+  }
+
+  .hero h1 {
+    font-size: clamp(43px, 11vw, 58px);
+    line-height: 1.12;
+  }
+
+  .hero-actions {
+    width: 100%;
+  }
+
+  .hero-actions .button {
+    width: 100%;
+    gap: 12px;
+    padding: 18px;
+  }
+
+  /* Prevent section overlap */
+  .section-pad {
+    overflow: hidden;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  /* Fix booking form overflow */
+  .booking,
+  .booking-form,
+  .booking-form form {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .booking-form {
+    padding: 22px 14px;
+  }
+
+  .booking-form input,
+  .booking-form select {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .booking-preview {
+    padding: 18px 12px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .form-heading {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Prevent mobile horizontal scrolling */
+  body {
+    overflow-x: hidden;
+  }
+}
