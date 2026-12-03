@@ -134,9 +134,36 @@ a{color:inherit;text-decoration:none}
 }
 @media(min-width:761px) and (max-width:1050px){.gallery-slideshow-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:330px}.gallery-card{height:330px}}
 @media(prefers-reduced-motion:reduce){.gallery-slide{transition:none}}
-/* Move haircut gallery box slightly down */
-@media (min-width: 761px) {
-  .gallery-item:nth-child(3) {
-    transform: translateY(18px);
-  }
+/* GALLERY SLIDESHOW FIX */
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.gallery-item .gallery-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.gallery-item .gallery-photo.active {
+  opacity: 1;
+}
+
+.gallery-item span {
+  position: absolute;
+  z-index: 5;
+  bottom: 20px;
+  left: 20px;
+}
+
+/* Keep all three gallery cards aligned */
+.gallery-item:nth-child(2),
+.gallery-item:nth-child(3) {
+  transform: none;
 }
